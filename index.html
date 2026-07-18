@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Predictions</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: #09090b; 
+            color: #ffffff; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            padding: 20px;
+        }
+
+        .card { 
+            background: #18181b; 
+            padding: 24px; 
+            border-radius: 20px; 
+            width: 100%; 
+            max-width: 400px; 
+            text-align: center; 
+            border: 1px solid #27272a;
+        }
+
+        .banner-container {
+            margin-bottom: 20px;
+            animation: pulseBanner 3s infinite ease-in-out;
+        }
+
+        .banner-container img { 
+            display: block; 
+            width: 100%; 
+            border-radius: 12px; 
+        }
+
+        @keyframes pulseBanner {
+            0%, 100% { opacity: 0.9; }
+            50% { opacity: 1; }
+        }
+
+        .vote-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn-vote { 
+            flex: 1;
+            padding: 18px 10px; 
+            border: none; 
+            border-radius: 14px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            transition: 0.4s;
+            color: white;
+            font-size: 15px;
+        }
+
+        .arg-btn { background: #74aadc; box-shadow: 0 0 15px #74aadc66; }
+        .arg-btn:hover { box-shadow: 0 0 25px #74aadc; transform: scale(1.03); }
+
+        .spa-btn { background: #f03a47; box-shadow: 0 0 15px #f03a4766; }
+        .spa-btn:hover { box-shadow: 0 0 25px #f03a47; transform: scale(1.03); }
+
+        #result-section { display: none; padding: 10px; }
+        .progress-box { margin: 20px 0; text-align: left; }
+        .bar-bg { background: #27272a; height: 12px; border-radius: 10px; overflow: hidden; margin-top: 5px; }
+        .bar-fill { height: 100%; border-radius: 10px; transition: width 1.5s ease-in-out; }
+        
+        .btn-link { 
+            background: linear-gradient(90deg, #6366f1, #a855f7); 
+            color: white; 
+            text-decoration: none; 
+            display: block; 
+            padding: 20px; 
+            border-radius: 14px; 
+            font-weight: 900; 
+            margin-top: 25px;
+            box-shadow: 0 10px 20px -5px #6366f166;
+            transition: 0.3s;
+        }
+        .btn-link:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <!-- Poll Section -->
+    <div id="poll-section">
+        <div class="banner-container">
+            <img src="banner.jfif" alt="Match">
+        </div>
+        <h2 style="margin-bottom: 20px;">Who wins the clash?</h2>
+        <div class="vote-container">
+            <button class="btn-vote spa-btn" onclick="vote()">Spain</button>
+            <button class="btn-vote arg-btn" onclick="vote()">Argentina</button>
+        </div>
+    </div>
+
+    <!-- Result Section -->
+    <div id="result-section">
+        <h2>Live Results</h2>
+        <div class="progress-box">
+            <div style="display:flex; justify-content: space-between;"><span>Argentina</span><span>68%</span></div>
+            <div class="bar-bg"><div class="bar-fill" id="bar-arg" style="width: 0%; background: #74aadc;"></div></div>
+        </div>
+        <div class="progress-box">
+            <div style="display:flex; justify-content: space-between;"><span>Spain</span><span>32%</span></div>
+            <div class="bar-bg"><div class="bar-fill" id="bar-spa" style="width: 0%; background: #f03a47;"></div></div>
+        </div>
+        <a href="https://www.lnksforyou.com/view.php?id=5543941&pub=3355117" class="btn-link">CLAIM OFFER</a>
+    </div>
+</div>
+
+<script>
+    function vote() {
+        document.getElementById('poll-section').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        
+        // Animasi bar mengisi setelah tombol ditekan
+        setTimeout(() => {
+            document.getElementById('bar-arg').style.width = '68%';
+            document.getElementById('bar-spa').style.width = '32%';
+        }, 100);
+    }
+</script>
+</body>
+</html>
